@@ -1,8 +1,12 @@
 // EcoBici demand demo: every number comes from datos.json, built by `python -m ecobici.sitio`.
 "use strict";
 
-const TEXT = "#e9e4d8", MUTED = "#93a1a6", RULE = "#2a363b", SURFACE = "#172024", ACCENT = "#f0b43c";
-const FORECAST = "#338ced", BASELINE = "#e76624";
+// Colors come from the site tokens (tokens.css, linked in index.html before this deferred script,
+// so it has loaded when this runs). If that stylesheet fails to load, every color falls back to
+// one neutral gray so the charts stay readable instead of getting empty colors.
+const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#8a8a8a";
+const TEXT = token("--text"), MUTED = token("--muted"), RULE = token("--rule"), SURFACE = token("--surface"), ACCENT = token("--accent");
+const FORECAST = token("--chart-1"), BASELINE = token("--chart-2");
 const CONFIG = { responsive: true, displayModeBar: false };
 const $ = (id) => document.getElementById(id);
 const fmt = (x, d = 0) => new Intl.NumberFormat("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
