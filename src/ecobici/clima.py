@@ -54,7 +54,7 @@ def build(processed=PROCESSED) -> pd.DataFrame:
     meta_path = processed / "fuente.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     meta["clima"] = {"fuente": "Open-Meteo, archivo histórico (reanálisis ERA5 y modelos)", "url": url,
-                     "licencia": "CC BY 4.0, uso no comercial gratuito", "punto": [LATITUDE, LONGITUDE],
+                     "licencia": "CC BY 4.0", "punto": [LATITUDE, LONGITUDE],
                      "descargado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                      "dias": len(weather), "dias_sin_dato": int(weather[list(VARIABLES.values())].isna().any(axis=1).sum())}
     meta["feriados"] = {"fuente": "biblioteca holidays (MIT), calendario de Argentina", "dias": int(weather["feriado"].sum())}

@@ -117,7 +117,9 @@ function render(data) {
   $("n-prueba").textContent = "El modelo usa el clima observado del día; en uso real se le daría el pronóstico del tiempo, que agrega su propio error. " +
     "No sabe de paros de transporte ni eventos, por eso falla en esos días.";
 
-  $("pie").append(el("p", {}, `Datos: ${f.dataset} (${f.licencia}). Clima: ${data.clima.fuente}, Open-Meteo (${data.clima.licencia}). `,
+  $("pie").append(el("p", {}, `Datos: ${f.dataset} (${f.licencia}). Clima: ${data.clima.fuente} (${data.clima.licencia}), `,
+    el("a", { href: "https://open-meteo.com/" }, "Weather data by Open-Meteo.com"),
+    ", descargado una sola vez de su API gratuita para este proyecto de portfolio sin fines comerciales. ",
     "Feriados: calendario de Argentina de la biblioteca holidays."));
 }
 
