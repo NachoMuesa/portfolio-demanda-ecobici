@@ -1,5 +1,7 @@
 # Pronóstico de demanda de EcoBici con datos abiertos
 
+[![Publicación](https://github.com/NachoMuesa/portfolio-demanda-ecobici/actions/workflows/pages.yml/badge.svg)](https://github.com/NachoMuesa/portfolio-demanda-ecobici/actions/workflows/pages.yml)
+
 **Pregunta:** ¿cuántos viajes habrá mañana en toda la ciudad y qué los mueve más: el clima, el día de la semana o los feriados?
 
 **Resultado:** en 2026, un período que el modelo nunca vio, el pronóstico erra en promedio 802 viajes por día (9,6 % del total), contra 1.545 de la mejor referencia simple: 48 % menos error. La lluvia de 10 mm baja la demanda un 31 %, un feriado un 47 % y tanto el frío (12 °C) como el calor extremo (35 °C) la bajan un 15 %.
@@ -63,3 +65,7 @@ web/                    página de la demo
 - Usa el clima observado del día. En uso real se le daría el pronóstico del tiempo, que agrega su propio error.
 - No conoce paros de transporte, cortes ni eventos, así que falla en días atípicos como el récord del período (17.278 viajes el 11/4/2024), cuya causa no está en los datos.
 - La demanda de días anteriores es la información que más pesa, así que el modelo pronostica bien el día siguiente; para varias semanas adelante habría que entrenar otro.
+
+## Licencia
+
+El código está bajo licencia [MIT](LICENSE). Los viajes son de Buenos Aires Data (CC-BY-2.5-AR) y el clima de Open-Meteo (CC BY 4.0).
