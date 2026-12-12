@@ -5,8 +5,13 @@
 // so it has loaded when this runs). If that stylesheet fails to load, every color falls back to
 // one neutral gray so the charts stay readable instead of getting empty colors.
 const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#8a8a8a";
-const TEXT = token("--text"), MUTED = token("--muted"), RULE = token("--rule"), SURFACE = token("--surface"), ACCENT = token("--accent");
-const FORECAST = token("--chart-1"), BASELINE = token("--chart-2");
+// The palette has a light and a dark theme, so the colors are read again on every theme switch.
+let TEXT, MUTED, RULE, SURFACE, ACCENT, FORECAST, BASELINE;
+function readColors() {
+  TEXT = token("--text"); MUTED = token("--muted"); RULE = token("--rule"); SURFACE = token("--surface"); ACCENT = token("--accent");
+  FORECAST = token("--chart-1"); BASELINE = token("--chart-2");
+}
+readColors();
 const CONFIG = { responsive: true, displayModeBar: false };
 const $ = (id) => document.getElementById(id);
 const fmt = (x, d = 0) => new Intl.NumberFormat("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
@@ -74,22 +79,27 @@ function render(data) {
     "porque en los días de lluvia o feriado, con pocos viajes, un porcentaje diario exagera errores chicos.";
 
   const days = data.dias;
-  Plotly.newPlot("g-serie", [
-    { x: days.map((d) => d.fecha), y: days.map((d) => d.viajes), name: "Viajes reales", type: "scatter", mode: "lines", line: { color: TEXT, width: 1.5 },
-      hovertemplate: "%{x|%d/%m}: %{y:,.0f} reales<extra></extra>" },
-    { x: days.map((d) => d.fecha), y: days.map((d) => d.pronostico), name: "Pronóstico del modelo", type: "scatter", mode: "lines", line: { color: FORECAST, width: 2 },
-      hovertemplate: "%{y:,.0f} pronosticados<extra></extra>" },
-    { x: days.map((d) => d.fecha), y: days.map((d) => d.base), name: "Referencia (4 semanas)", type: "scatter", mode: "lines", line: { color: BASELINE, width: 1.5, dash: "dot" },
-      hovertemplate: "%{y:,.0f} referencia<extra></extra>", visible: "legendonly" },
-  ], layout({ height: 380, hovermode: "x unified", yaxis: { title: { text: "Viajes por día", font: { color: MUTED } }, rangemode: "tozero" } }), CONFIG);
+  const groups = Object.entries(report.importancia_por_grupo).filter(([, v]) => v > 0).reverse();
+  // Runs again on a theme switch: Plotly.react repaints with the new colors and keeps the legend state.
+  const drawCharts = () => {
+    Plotly.react("g-serie", [
+      { x: days.map((d) => d.fecha), y: days.map((d) => d.viajes), name: "Viajes reales", type: "scatter", mode: "lines", line: { color: TEXT, width: 1.5 },
+        hovertemplate: "%{x|%d/%m}: %{y:,.0f} reales<extra></extra>" },
+      { x: days.map((d) => d.fecha), y: days.map((d) => d.pronostico), name: "Pronóstico del modelo", type: "scatter", mode: "lines", line: { color: FORECAST, width: 2 },
+        hovertemplate: "%{y:,.0f} pronosticados<extra></extra>" },
+      { x: days.map((d) => d.fecha), y: days.map((d) => d.base), name: "Referencia (4 semanas)", type: "scatter", mode: "lines", line: { color: BASELINE, width: 1.5, dash: "dot" },
+        hovertemplate: "%{y:,.0f} referencia<extra></extra>", visible: "legendonly" },
+    ], layout({ height: 380, hovermode: "x unified", uirevision: "serie", yaxis: { title: { text: "Viajes por día", font: { color: MUTED } }, rangemode: "tozero" } }), CONFIG);
+    Plotly.react("g-importancia", [{
+      type: "bar", orientation: "h", x: groups.map(([, v]) => v), y: groups.map(([k]) => k), marker: { color: ACCENT, cornerradius: 4 },
+      hovertemplate: "%{y}: el error sube %{x:,.0f} viajes por día sin esta información<extra></extra>",
+    }], layout({ height: 260, xaxis: { title: { text: "Error extra (viajes/día)", font: { color: MUTED } } } }), CONFIG);
+  };
+  drawCharts();
+  // Theme switch (tema.js fires it): repaint both charts with the colors of the new theme.
+  document.addEventListener("themechange", () => { readColors(); drawCharts(); });
   $("n-serie").textContent = "Técnica: gradient boosting sobre la relación entre el día y el nivel de las 4 semanas anteriores, con clima y feriados. " +
     `Fuente: EcoBici, Buenos Aires Data (${f.licencia}); clima: ${data.clima.fuente} (${data.clima.licencia}). La referencia se puede activar en la leyenda.`;
-
-  const groups = Object.entries(report.importancia_por_grupo).filter(([, v]) => v > 0).reverse();
-  Plotly.newPlot("g-importancia", [{
-    type: "bar", orientation: "h", x: groups.map(([, v]) => v), y: groups.map(([k]) => k), marker: { color: ACCENT, cornerradius: 4 },
-    hovertemplate: "%{y}: el error sube %{x:,.0f} viajes por día sin esta información<extra></extra>",
-  }], layout({ height: 260, xaxis: { title: { text: "Error extra (viajes/día)", font: { color: MUTED } } } }), CONFIG);
 
   $("efectos").replaceChildren(...report.que_pasa_si.map((e) => el("li", {},
     el("span", {}, e.escenario), el("span", { class: "cifra" }, `${signed(e.cambio_pct, 0)} % (${signed(e.cambio_viajes)} viajes)`))));
