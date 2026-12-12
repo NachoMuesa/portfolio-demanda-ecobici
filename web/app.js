@@ -75,7 +75,7 @@ function render(data) {
     metric("Mejora frente a la referencia", `${better} % menos error`, `repetir la semana anterior erra ${fmt(naive.mae)} viajes por día`),
   );
   $("metrica-explicada").textContent = "Por qué el error promedio en viajes: es lo que necesita quien planifica bicis y personal, " +
-    "y se lee directo (“le erra por unas 800 bicis por día”). El porcentaje se calcula sobre el total de viajes y no día por día, " +
+    "y se lee directo (“le erra por unos 800 viajes por día”). El porcentaje se calcula sobre el total de viajes y no día por día, " +
     "porque en los días de lluvia o feriado, con pocos viajes, un porcentaje diario exagera errores chicos.";
 
   const days = data.dias;
