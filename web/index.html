@@ -39,16 +39,16 @@
 
     <section id="que-mueve" aria-labelledby="t-mueve">
       <h2 id="t-mueve">Qué mueve la demanda</h2>
-      <div class="dos" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+      <div class="dos">
         <div class="panel">
-          <h3 style="margin:0 0 6px;font-size:1rem">Qué información pesa más</h3>
-          <p class="nota" style="margin-top:0">Cuánto empeora el error (viajes por día) si el modelo no conoce cada tipo de información.</p>
-          <div id="g-importancia" class="grafico" style="min-height:260px" role="img" aria-label="Importancia de cada grupo de variables"></div>
+          <h3 class="panel-titulo">Qué información pesa más</h3>
+          <p class="nota nota-inicial">Cuánto empeora el error (viajes por día) si el modelo no conoce cada tipo de información.</p>
+          <div id="g-importancia" class="grafico grafico-bajo" role="img" aria-label="Importancia de cada grupo de variables"></div>
           <p class="nota">La demanda de los días anteriores pesa tanto porque se mide sobre el mismo día de la semana en las semanas previas: ya trae el patrón de lunes a domingo y el nivel de la temporada. Sobre esa base, el clima y los feriados explican cuánto se aparta cada día.</p>
         </div>
         <div class="panel">
-          <h3 style="margin:0 0 6px;font-size:1rem">Qué pasa si…</h3>
-          <p class="nota" style="margin-top:0">Cambio promedio del pronóstico en los días de 2026 cuando cambia una sola cosa y lo demás queda igual.</p>
+          <h3 class="panel-titulo">Qué pasa si…</h3>
+          <p class="nota nota-inicial">Cambio promedio del pronóstico en los días de 2026 cuando cambia una sola cosa y lo demás queda igual.</p>
           <ul class="efectos" id="efectos"></ul>
         </div>
       </div>

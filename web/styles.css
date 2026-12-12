@@ -91,9 +91,13 @@ tr.demo td { background: rgba(240, 180, 60, 0.07); }
 footer { color: var(--muted); font-size: 0.85rem; margin-top: 32px; border-top: 1px solid var(--rule); padding-top: 16px; }
 
 /* EcoBici demo */
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
 .grafico { width: 100%; min-height: 320px; }
 .panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; margin: 16px 0; }
 .nota { color: var(--muted); font-size: 0.8rem; margin: 8px 0 0; }
+.panel-titulo { margin: 0 0 6px; font-size: 1rem; }
+.nota.nota-inicial { margin-top: 0; }
+.grafico.grafico-bajo { min-height: 260px; }
 .controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 24px; margin: 12px 0; }
 .controles label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; color: var(--muted); }
 .controles output { color: var(--text); font-weight: 600; }
