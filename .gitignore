@@ -4,3 +4,6 @@ __pycache__/
 data/raw/
 .env
 site/
+
+# Local working notes (private, never published)
+odd/
