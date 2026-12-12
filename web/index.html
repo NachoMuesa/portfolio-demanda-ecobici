@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demanda de EcoBici</title>
+  <meta name="description" content="Pronóstico de viajes diarios en EcoBici con datos abiertos de Buenos Aires: cuánto acierta frente a una referencia simple y qué mueve la demanda.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly-cartesian.min.js"
+          integrity="sha384-gKF7EaMDoWW1zLWkouldmVWF5jqEKrAswAciW73iNzqlomabVVPO60XkJvL5q/Ie"
+          crossorigin="anonymous" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="ancho">
+    <nav class="superior" aria-label="Secciones">
+      <a href="#resultados">Resultados</a>
+      <a href="#que-mueve">Qué mueve la demanda</a>
+      <a href="#probar">Probar el modelo</a>
+      <a href="https://github.com/NachoMuesa/portfolio-demanda-ecobici">Código</a>
+      <a href="https://nachomuesa.github.io/proyectos/">Portfolio</a>
+    </nav>
+
+    <header>
+      <p class="label">Modelo predictivo · datos abiertos de Buenos Aires</p>
+      <h1>¿Cuántos viajes en EcoBici habrá mañana?</h1>
+      <p class="lead" id="intro"></p>
+    </header>
+
+    <section id="resultados" aria-labelledby="t-resultados">
+      <h2 id="t-resultados">Cuánto acierta en 2026, un período que el modelo nunca vio</h2>
+      <div class="metricas" id="metricas"></div>
+      <div class="panel">
+        <div id="g-serie" class="grafico" role="img" aria-label="Viajes reales y pronosticados por día en 2026"></div>
+        <p class="nota" id="n-serie"></p>
+      </div>
+      <p class="aviso" id="metrica-explicada"></p>
+    </section>
+
+    <section id="que-mueve" aria-labelledby="t-mueve">
+      <h2 id="t-mueve">Qué mueve la demanda</h2>
+      <div class="dos" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+        <div class="panel">
+          <h3 style="margin:0 0 6px;font-size:1rem">Qué información pesa más</h3>
+          <p class="nota" style="margin-top:0">Cuánto empeora el error (viajes por día) si el modelo no conoce cada tipo de información.</p>
+          <div id="g-importancia" class="grafico" style="min-height:260px" role="img" aria-label="Importancia de cada grupo de variables"></div>
+          <p class="nota">La demanda de los días anteriores pesa tanto porque se mide sobre el mismo día de la semana en las semanas previas: ya trae el patrón de lunes a domingo y el nivel de la temporada. Sobre esa base, el clima y los feriados explican cuánto se aparta cada día.</p>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 6px;font-size:1rem">Qué pasa si…</h3>
+          <p class="nota" style="margin-top:0">Cambio promedio del pronóstico en los días de 2026 cuando cambia una sola cosa y lo demás queda igual.</p>
+          <ul class="efectos" id="efectos"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="probar" aria-labelledby="t-probar">
+      <h2 id="t-probar">Probar el modelo</h2>
+      <p class="lead">Elige un día de 2026 y cambia el clima o márcalo como feriado: el pronóstico se recalcula con el modelo real
+        (precalculado para cada combinación de lluvia y temperatura, sin servidor).</p>
+      <div class="panel">
+        <div class="controles">
+          <label>Día <select id="c-dia"></select></label>
+          <label>Lluvia del día: <output id="o-lluvia"></output><input id="c-lluvia" type="range" min="0" max="40" step="1"></label>
+          <label>Temperatura máxima: <output id="o-temp"></output><input id="c-temp" type="range" min="6" max="38" step="1"></label>
+          <label class="casilla"><input id="c-feriado" type="checkbox"> Feriado</label>
+        </div>
+        <div class="resultado-prueba" id="prueba" aria-live="polite"></div>
+        <p class="nota" id="n-prueba"></p>
+      </div>
+    </section>
+
+    <details>
+      <summary>Descargar los datos de 2026</summary>
+      <p><a class="btn" href="predicciones.csv" download>Descargar predicciones (CSV)</a></p>
+    </details>
+
+    <footer id="pie"></footer>
+  </main>
+</body>
+</html>

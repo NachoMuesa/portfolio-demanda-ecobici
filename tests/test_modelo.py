@@ -45,3 +45,19 @@ def test_metrics() -> None:
 
     assert mae(y, p) == 10.0
     assert wape(y, p) == 30.0 / 600.0
+
+
+def test_scenario_grid_varies_rain_temperature_and_holiday() -> None:
+    from ecobici.sitio import RAIN, TEMP_MAX, scenario_grid
+
+    class Echo:
+        """Returns rain * 100 + max temperature + holiday * 10000, to check the grid layout."""
+        def predict(self, X):
+            return X["lluvia_mm"] * 100 + X["temp_max"] + X["feriado"] * 10000
+
+    row = features(_series()).iloc[[-1]]
+    grid = scenario_grid(Echo(), row)
+
+    assert len(grid) == 2 and len(grid[0]) == len(RAIN) and len(grid[0][0]) == len(TEMP_MAX)
+    assert grid[0][3][2] == RAIN[3] * 100 + TEMP_MAX[2]
+    assert grid[1][0][0] == 10000 + TEMP_MAX[0]

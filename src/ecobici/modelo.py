@@ -202,4 +202,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    # Run through the package module so pickled classes are recorded as ecobici.modelo.*, not __main__.*
+    from ecobici import modelo
+
+    modelo.main()
