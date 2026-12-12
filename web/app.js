@@ -6,10 +6,10 @@
 // one neutral gray so the charts stay readable instead of getting empty colors.
 const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#8a8a8a";
 // The palette has a light and a dark theme, so the colors are read again on every theme switch.
-let TEXT, MUTED, RULE, SURFACE, ACCENT, FORECAST, BASELINE;
+let TEXT, MUTED, RULE, SURFACE, ACCENT, FORECAST, BASELINE, NEUTRAL;
 function readColors() {
   TEXT = token("--text"); MUTED = token("--muted"); RULE = token("--rule"); SURFACE = token("--surface"); ACCENT = token("--accent");
-  FORECAST = token("--chart-1"); BASELINE = token("--chart-2");
+  FORECAST = token("--chart-1"); BASELINE = token("--chart-2"); NEUTRAL = token("--chart-neutral");
 }
 readColors();
 const CONFIG = { responsive: true, displayModeBar: false };
@@ -82,8 +82,10 @@ function render(data) {
   const groups = Object.entries(report.importancia_por_grupo).filter(([, v]) => v > 0).reverse();
   // Runs again on a theme switch: Plotly.react repaints with the new colors and keeps the legend state.
   const drawCharts = () => {
+    // Actual trips are a neutral area with a hairline edge and the forecast is the only colored line:
+    // the two differ by form, not by hue, so they read apart in both themes and without color vision.
     Plotly.react("g-serie", [
-      { x: days.map((d) => d.fecha), y: days.map((d) => d.viajes), name: "Viajes reales", type: "scatter", mode: "lines", line: { color: TEXT, width: 1.5 },
+      { x: days.map((d) => d.fecha), y: days.map((d) => d.viajes), name: "Viajes reales", type: "scatter", mode: "lines", line: { color: MUTED, width: 1 }, fill: "tozeroy", fillcolor: NEUTRAL,
         hovertemplate: "%{x|%d/%m}: %{y:,.0f} reales<extra></extra>" },
       { x: days.map((d) => d.fecha), y: days.map((d) => d.pronostico), name: "Pronóstico del modelo", type: "scatter", mode: "lines", line: { color: FORECAST, width: 2 },
         hovertemplate: "%{y:,.0f} pronosticados<extra></extra>" },
