@@ -1,0 +1,76 @@
+{
+  "periodos": {
+    "entrenamiento": [
+      "2022-01-29",
+      "2025-06-30"
+    ],
+    "validacion": [
+      "2025-07-01",
+      "2025-12-31"
+    ],
+    "prueba": [
+      "2026-01-01",
+      "2026-11-30"
+    ]
+  },
+  "metrica": "Error absoluto medio (MAE) en viajes por día; se informa también el WAPE (error total / viajes totales).",
+  "validacion_mae": {
+    "Mismo día de la semana anterior": 2145.5,
+    "Promedio de las 4 semanas anteriores": 1922.1,
+    "Regresión lineal (Ridge)": 1015.9,
+    "Gradient boosting relativo al nivel reciente": 875.6
+  },
+  "elegido": "Gradient boosting relativo al nivel reciente",
+  "prueba": [
+    {
+      "modelo": "Mismo día de la semana anterior",
+      "mae": 1768.0,
+      "wape": 0.2115
+    },
+    {
+      "modelo": "Promedio de las 4 semanas anteriores",
+      "mae": 1544.6,
+      "wape": 0.1848
+    },
+    {
+      "modelo": "Gradient boosting relativo al nivel reciente",
+      "mae": 801.6,
+      "wape": 0.0959
+    }
+  ],
+  "importancia_por_grupo": {
+    "Demanda de los días anteriores": 2444.5,
+    "Día de la semana y feriados": 626.1,
+    "Clima del día": 588.3,
+    "Época del año": 104.8,
+    "Tendencia de largo plazo": 0.0
+  },
+  "que_pasa_si": [
+    {
+      "escenario": "Lluvia de 10 mm (frente a un día seco)",
+      "cambio_viajes": -2724,
+      "cambio_pct": -30.8
+    },
+    {
+      "escenario": "Lluvia de 30 mm (frente a un día seco)",
+      "cambio_viajes": -3530,
+      "cambio_pct": -39.9
+    },
+    {
+      "escenario": "Máxima de 12 °C (frente a 24 °C)",
+      "cambio_viajes": -1370,
+      "cambio_pct": -15.3
+    },
+    {
+      "escenario": "Máxima de 35 °C (frente a 24 °C)",
+      "cambio_viajes": -1376,
+      "cambio_pct": -15.3
+    },
+    {
+      "escenario": "Feriado (frente a día hábil)",
+      "cambio_viajes": -4055,
+      "cambio_pct": -47.1
+    }
+  ],
+  "viajes_promedio_prueba": 8358
+}
