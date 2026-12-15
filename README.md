@@ -2,6 +2,8 @@
 
 [![Publicación](https://github.com/NachoMuesa/portfolio-demanda-ecobici/actions/workflows/pages.yml/badge.svg)](https://github.com/NachoMuesa/portfolio-demanda-ecobici/actions/workflows/pages.yml)
 
+> **In English:** This project forecasts how many EcoBici trips Buenos Aires will have tomorrow using open trip, weather and holiday data. In 2026, a period the model never saw, it is off by 802 trips per day on average (9.6% of total trips), compared with 1,545 for the best simple baseline: 48% less error. It also shows where the model fails, for example on days with heavy rain.
+
 **Pregunta:** ¿cuántos viajes habrá mañana en toda la ciudad y qué los mueve más: el clima, el día de la semana o los feriados?
 
 **Resultado:** en 2026, un período que el modelo nunca vio, el pronóstico erra en promedio 802 viajes por día (9,6 % del total), contra 1.545 de la mejor referencia simple: 48 % menos error. Según el modelo, 10 mm de lluvia bajan el pronóstico 31 %, un feriado 47 % y tanto el frío (12 °C) como el calor extremo (35 °C) 15 %. En los datos de 2026, los 25 días con 10 mm o más tuvieron 29 % menos viajes que los días secos del mismo día de la semana, y los feriados tuvieron en promedio 44 % menos viajes que un día no feriado del mismo día de la semana. Estas dos comparaciones son descriptivas: no controlan otras variables.
